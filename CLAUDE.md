@@ -108,7 +108,7 @@ seconds), `example/build_data.sh` (regenerate graphs and traces).
   first: convert whole runs, never the first N files.
 - `--seed` without `--max-samples` means one run.
 - `mbt::actionTaken` can name a helper action; use `itf_to_traces.py --graph`.
-- TLC picks a random fingerprint seed each run, so raw `.dot` files differ run
-  to run; the kit's tools order everything by state content, so their outputs
-  don't.
+- TLC picks a random fingerprint polynomial each run, so node ids in raw
+  `.dot` files differ run to run; the kit's tools order everything by state
+  content, so their outputs don't.
 - Step properties need `always(P.orKeep(vars))`.

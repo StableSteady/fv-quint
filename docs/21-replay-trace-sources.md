@@ -107,5 +107,8 @@ python3 tools/trace_coverage.py g.dot graph.json random.json --view ... \
     --apply MainApply=toM --apply MainApplyTrade=toMT --show-missing
 ```
 
-`--show-missing` lists the step() cases a file never reaches and the length of
-the shortest path to each.
+The graph must come from the same spec and configuration as the traces (for
+Quint traces, the Quint graph from `quint_matrix.py --dump-variant` or
+`quint_to_tla.sh`), and `--apply` uses that spec's action names (`mainApply`
+in the Quint example). `--show-missing` lists the step() cases a file never
+reaches and the length of the shortest path to each.
