@@ -1,0 +1,52 @@
+{
+  "spec": "OmsOrder.qnt",
+  "module": "OmsOrder",
+  "base": {
+    "Orders": "Set(\"o1\")",
+    "InitQty": "2",
+    "ModQtys": "Set(1, 3)",
+    "MaxMods": "2",
+    "TradesOnSeparateStream": "false",
+    "AllowUnsolicitedCancel": "true",
+    "BugCancelRejectSetsLive": "false",
+    "BugModRejectRestoresCum": "false",
+    "BugIgnoreFillsWhenTerminal": "false",
+    "BugFilledFromOwnQty": "false",
+    "BugRiskIgnoresPendingModify": "false"
+  },
+  "invariants": ["Safety"],
+  "temporal": ["TerminalIsFinal", "CumNeverDecreases", "RequestsResolve"],
+  "envs": {
+    "one stream": {"set": {"TradesOnSeparateStream": "false"}},
+    "trades on separate stream": {"set": {"TradesOnSeparateStream": "true"}}
+  },
+  "variants": {
+    "correct": {
+      "expect": {"one stream": "pass", "trades on separate stream": "pass"}
+    },
+    "BugCancelRejectSetsLive": {
+      "set": {"BugCancelRejectSetsLive": "true"},
+      "expect": {"one stream": "FAILS", "trades on separate stream": "FAILS"}
+    },
+    "BugModRejectRestoresCum": {
+      "set": {"BugModRejectRestoresCum": "true"},
+      "expect": {"one stream": "FAILS", "trades on separate stream": "FAILS"}
+    },
+    "BugIgnoreFillsWhenTerminal": {
+      "set": {"BugIgnoreFillsWhenTerminal": "true"},
+      "expect": {"one stream": "pass", "trades on separate stream": "FAILS"}
+    },
+    "BugFilledFromOwnQty": {
+      "set": {"BugFilledFromOwnQty": "true"},
+      "expect": {"one stream": "pass", "trades on separate stream": "FAILS"}
+    },
+    "BugRiskIgnoresPendingModify": {
+      "set": {"BugRiskIgnoresPendingModify": "true"},
+      "expect": {"one stream": "FAILS", "trades on separate stream": "FAILS"}
+    },
+    "assert CumWithinQty": {
+      "invariants": ["CumWithinQty"],
+      "expect": {"one stream": "pass", "trades on separate stream": "FAILS"}
+    }
+  }
+}

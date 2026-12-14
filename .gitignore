@@ -1,0 +1,20 @@
+# TLC jar (tools/get_tla_tools.sh)
+tools/vendor/
+
+# TLC and Quint by-products
+*.dot
+states/
+*_TTrace_*.tla
+*_TTrace_*.bin
+*.st
+_apalache-out/
+_qm_*.qnt
+example/graphs/
+
+# Python
+__pycache__/
+*.pyc
+
+# C++ build output
+build/
+example/toy/toy_harness
